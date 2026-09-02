@@ -1,19 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gradient Generator</title>
-  <link rel="stylesheet" href="gradient.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Color Generator</title>
+    <link rel="stylesheet" href="gradient.css">
 </head>
 <body>
-  <main>
-    <section class="container">
-      <h1>Gradient Generator</h1>
-      <p>Create and preview beautiful CSS gradients.</p>
-      <div id="app"></div>
-    </section>
-  </main>
-  <script src="gradient.js"></script>
+    <div class="container">
+        <h1 id="demo">Gradient Color Generator</h1>
+
+        <div class="color-inputs">
+            <label for="colorCount">Select number of colors:</label>
+            <select id="colorCount">
+                <option value="1">Select Color</option>
+                <option value="2">2 Colors</option>
+                <option value="3">3 Colors</option>
+                <option value="4">4 Colors</option>
+                <option value="5">5 Colors</option>
+            </select>
+        </div>
+
+        <div id="colorInputsContainer"></div>
+        <button id="generateGradient" type="button">Generate Gradient</button>
+
+        <h3>Gradient CSS Code:</h3>
+        <textarea id="cssCode" rows="4" cols="50" readonly></textarea>
+    </div>
+
+    <script src="gradient.js"></script>
 </body>
 </html>
