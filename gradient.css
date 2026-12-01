@@ -1,7 +1,7 @@
 :root{color-scheme:light;--paper:#f7f7f4;--surface:#fff;--ink:#20221f;--muted:#85877f;--line:#e5e6df;--accent:#566b55;--soft:#f0f1eb}
 *{box-sizing:border-box}
 html{min-width:320px}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 5%,rgba(153,137,255,.30),transparent 36%),radial-gradient(ellipse at 92% 14%,rgba(92,190,220,.27),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(194,157,224,.24),transparent 42%),linear-gradient(135deg,#e9eafb 0%,#e5f0f5 48%,#f0eafa 100%);background-attachment:fixed;color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 5%,rgba(99,102,241,.24),transparent 36%),radial-gradient(ellipse at 90% 15%,rgba(14,165,185,.18),transparent 34%),radial-gradient(ellipse at 52% 100%,rgba(124,58,237,.18),transparent 42%),linear-gradient(135deg,#0b1020 0%,#111827 52%,#17152b 100%);background-attachment:fixed;color:#f8fafc;font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
 button,select,input{font:inherit}
 button{cursor:pointer}
 .page{width:min(1160px,calc(100% - 64px));margin:0 auto}
@@ -64,3 +64,15 @@ input[type=range]{width:100%;accent-color:#71876a;cursor:pointer}
 .github-link svg{width:16px;height:16px}
 @media(max-width:820px){.page{width:min(100% - 36px,600px)}.workspace{grid-template-columns:1fr}.gradient-preview{min-height:340px}.intro{padding:48px 0 28px}}
 @media(max-width:480px){.page{width:calc(100% - 28px)}.header-note{font-size:8px}.intro h1{font-size:42px;letter-spacing:-2.5px}.editor{padding:18px 15px}.preview-card{padding:13px}.gradient-preview{min-height:280px}.site-footer{grid-template-columns:1fr auto;row-gap:12px}.site-footer>span:last-child{grid-column:1/-1;text-align:left}}
+
+/* Dark canvas contrast */
+.site-header{border-bottom-color:rgba(226,232,240,.16)}
+.wordmark{color:#f8fafc}
+.wordmark>span:last-child{color:#a5b4fc}
+.header-note,.site-footer{color:#9ca8bd}
+.intro .kicker,.code-heading .kicker{color:#a5b4fc}
+.intro h1{color:#f8fafc}
+.intro h1 span{color:#a5b4fc}
+.intro-copy{color:#b8c1d1}
+.github-link{color:#c7d2e4}
+.github-link:hover{color:#fff}
