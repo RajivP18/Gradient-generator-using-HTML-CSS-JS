@@ -3,75 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10111b">
-  <meta name="description" content="Create beautiful CSS gradients in seconds. Pick colors, adjust the angle, explore presets and copy the CSS.">
-  <title>Gradient Studio — CSS Gradient Generator</title>
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="A precise, lightweight CSS gradient generator. Build a palette, tune the direction and copy production-ready CSS.">
+  <title>Gradient Color — CSS Gradient Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="gradient.css">
   <script src="gradient.js" defer></script>
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Gradient Studio home"><span class="brand-mark">✳</span> gradient<span>studio</span></a>
-      <span class="top-note"><span class="status-dot"></span> YOUR NEXT COLOR STORY STARTS HERE</span>
+  <main class="page">
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="Gradient Color home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>gradient<span>color</span></a>
+      <span class="header-note">A TOOL FOR THE DETAILS</span>
     </header>
 
     <section class="intro">
-      <p class="eyebrow">A LITTLE COLOR MAGIC</p>
-      <h1>Make something<br><span>beautiful.</span></h1>
-      <p class="subtitle">Craft smooth gradients, find your perfect palette, and take the CSS with you.</p>
+      <p class="kicker">COLOR / TOOL 001</p>
+      <h1>Gradients, <span>considered.</span></h1>
+      <p class="intro-copy">Build a color blend. Fine-tune its direction. Copy clean CSS when it feels right.</p>
     </section>
 
     <section class="workspace" aria-label="Gradient generator">
-      <div class="preview-panel">
-        <div class="preview-meta"><span>LIVE PREVIEW</span><span class="preview-badge">● LIVE</span></div>
+      <section class="preview-card" aria-label="Gradient preview">
+        <div class="card-topline"><span>PREVIEW</span><span class="live-indicator"><i></i> LIVE</span></div>
         <div class="gradient-preview" id="gradientPreview" role="img" aria-label="Gradient preview">
-          <span class="preview-caption">A fresh blend of color.</span>
+          <span class="preview-index">GC — 001</span>
         </div>
-        <div class="preview-footer">
-          <span id="gradientTypeLabel">LINEAR GRADIENT</span>
-          <span id="colorCountLabel">2 COLORS</span>
+        <div class="preview-bottom"><span>LINEAR GRADIENT</span><span id="colorCountLabel">2 COLORS</span></div>
+      </section>
+
+      <section class="editor" aria-label="Gradient controls">
+        <div class="editor-heading">
+          <div><p class="kicker">THE EDITOR</p><h2>Shape your color</h2></div>
+          <button class="random-button" id="randomBtn" type="button" aria-label="Generate random colors">Randomize <span aria-hidden="true">↗</span></button>
         </div>
-      </div>
 
-      <div class="controls-panel">
-        <div class="section-heading"><div><p class="eyebrow">YOUR CANVAS</p><h2>Build your gradient</h2></div><button class="text-button" id="randomBtn" type="button">↻ Surprise me</button></div>
-
-        <div class="control-block">
-          <div class="label-row"><label for="colorCount">Color stops</label><span class="muted">Choose 2–5 colors</span></div>
+        <div class="control-section">
+          <div class="field-heading"><label for="colorCount">Color stops</label><span>02 — 05</span></div>
           <select id="colorCount" class="select-control">
             <option value="2">2 colors</option><option value="3">3 colors</option><option value="4">4 colors</option><option value="5">5 colors</option>
           </select>
           <div id="colorInputsContainer" class="color-list"></div>
         </div>
 
-        <div class="control-block angle-block">
-          <div class="label-row"><label for="angle">Gradient angle</label><output id="angleValue" for="angle">135°</output></div>
+        <div class="control-section angle-section">
+          <div class="field-heading"><label for="angle">Direction</label><output id="angleValue" for="angle">135°</output></div>
           <input id="angle" type="range" min="0" max="360" value="135">
           <div class="range-labels"><span>0°</span><span>180°</span><span>360°</span></div>
         </div>
 
-        <div class="control-block">
-          <div class="label-row"><span class="field-label">Quick palettes</span><span class="muted">Tap to try</span></div>
+        <div class="control-section">
+          <div class="field-heading"><span>Curated palettes</span><span>SELECT A STARTING POINT</span></div>
           <div class="presets" id="presets">
-            <button class="preset preset-sunset" type="button" data-colors="#ff6b6b,#f7b267" aria-label="Sunset palette"></button>
-            <button class="preset preset-ocean" type="button" data-colors="#2193b0,#6dd5ed" aria-label="Ocean palette"></button>
-            <button class="preset preset-purple" type="button" data-colors="#7f00ff,#e100ff" aria-label="Electric palette"></button>
-            <button class="preset preset-forest" type="button" data-colors="#134e5e,#71b280" aria-label="Forest palette"></button>
-            <button class="preset preset-candy" type="button" data-colors="#ee9ca7,#ffdde1" aria-label="Candy palette"></button>
-            <button class="preset preset-night" type="button" data-colors="#232526,#414345" aria-label="Midnight palette"></button>
+            <button class="preset preset-sunset" type="button" data-colors="#ff6b6b,#f7b267" aria-label="Sunset palette" title="Sunset"></button>
+            <button class="preset preset-ocean" type="button" data-colors="#2193b0,#6dd5ed" aria-label="Ocean palette" title="Ocean"></button>
+            <button class="preset preset-purple" type="button" data-colors="#7f00ff,#e100ff" aria-label="Electric palette" title="Electric"></button>
+            <button class="preset preset-forest" type="button" data-colors="#134e5e,#71b280" aria-label="Forest palette" title="Forest"></button>
+            <button class="preset preset-candy" type="button" data-colors="#ee9ca7,#ffdde1" aria-label="Blush palette" title="Blush"></button>
+            <button class="preset preset-night" type="button" data-colors="#232526,#414345" aria-label="Midnight palette" title="Midnight"></button>
           </div>
         </div>
 
-        <div class="code-heading"><div><p class="eyebrow">READY TO USE</p><h2>Your CSS code</h2></div><button id="copyBtn" class="copy-button" type="button">Copy CSS</button></div>
-        <pre class="code-box"><code id="cssCode">background: linear-gradient(135deg, #ff6b6b, #6c63ff);</code></pre>
-        <p class="copy-status" id="copyStatus" aria-live="polite">Paste this into your stylesheet and make it yours.</p>
-      </div>
+        <div class="code-section">
+          <div class="code-heading"><div><p class="kicker">OUTPUT</p><h2>CSS declaration</h2></div><button id="copyBtn" class="copy-button" type="button">Copy CSS <span aria-hidden="true">↗</span></button></div>
+          <pre class="code-box"><code id="cssCode">background: linear-gradient(135deg, #ff6b6b, #6c63ff);</code></pre>
+          <p class="copy-status" id="copyStatus" aria-live="polite">Ready to use in your stylesheet.</p>
+        </div>
+      </section>
     </section>
-    <footer><span>MADE FOR THE LOVE OF COLOR</span><span>GRADIENT STUDIO <span class="footer-spark">✳</span></span></footer>
+
+    <footer class="site-footer">
+      <span>DESIGNED TO KEEP IT SIMPLE</span>
+      <a class="github-link" href="https://github.com/RajivP18" target="_blank" rel="noopener noreferrer" aria-label="Open Rajiv's GitHub profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.5-1.3-1.23-1.65-1.23-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.78 2.37 3.58 1.68.1-.72.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <span>GRADIENTCOLOR © 2026</span>
+    </footer>
   </main>
 </body>
 </html>
