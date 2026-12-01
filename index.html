@@ -1,33 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gradient Color Generator</title>
-    <link rel="stylesheet" href="gradient.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10111b">
+  <meta name="description" content="Create beautiful CSS gradients in seconds. Pick colors, adjust the angle, explore presets and copy the CSS.">
+  <title>Gradient Studio — CSS Gradient Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gradient.css">
+  <script src="gradient.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h1 id="demo">Gradient Color Generator</h1>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Gradient Studio home"><span class="brand-mark">✳</span> gradient<span>studio</span></a>
+      <span class="top-note"><span class="status-dot"></span> YOUR NEXT COLOR STORY STARTS HERE</span>
+    </header>
 
-        <div class="color-inputs">
-            <label for="colorCount">Select number of colors:</label>
-            <select id="colorCount">
-                <option value="1">Select Color</option>
-                <option value="2">2 Colors</option>
-                <option value="3">3 Colors</option>
-                <option value="4">4 Colors</option>
-                <option value="5">5 Colors</option>
-            </select>
+    <section class="intro">
+      <p class="eyebrow">A LITTLE COLOR MAGIC</p>
+      <h1>Make something<br><span>beautiful.</span></h1>
+      <p class="subtitle">Craft smooth gradients, find your perfect palette, and take the CSS with you.</p>
+    </section>
+
+    <section class="workspace" aria-label="Gradient generator">
+      <div class="preview-panel">
+        <div class="preview-meta"><span>LIVE PREVIEW</span><span class="preview-badge">● LIVE</span></div>
+        <div class="gradient-preview" id="gradientPreview" role="img" aria-label="Gradient preview">
+          <span class="preview-caption">A fresh blend of color.</span>
+        </div>
+        <div class="preview-footer">
+          <span id="gradientTypeLabel">LINEAR GRADIENT</span>
+          <span id="colorCountLabel">2 COLORS</span>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="section-heading"><div><p class="eyebrow">YOUR CANVAS</p><h2>Build your gradient</h2></div><button class="text-button" id="randomBtn" type="button">↻ Surprise me</button></div>
+
+        <div class="control-block">
+          <div class="label-row"><label for="colorCount">Color stops</label><span class="muted">Choose 2–5 colors</span></div>
+          <select id="colorCount" class="select-control">
+            <option value="2">2 colors</option><option value="3">3 colors</option><option value="4">4 colors</option><option value="5">5 colors</option>
+          </select>
+          <div id="colorInputsContainer" class="color-list"></div>
         </div>
 
-        <div id="colorInputsContainer"></div>
-        <button id="generateGradient" type="button">Generate Gradient</button>
+        <div class="control-block angle-block">
+          <div class="label-row"><label for="angle">Gradient angle</label><output id="angleValue" for="angle">135°</output></div>
+          <input id="angle" type="range" min="0" max="360" value="135">
+          <div class="range-labels"><span>0°</span><span>180°</span><span>360°</span></div>
+        </div>
 
-        <h3>Gradient CSS Code:</h3>
-        <textarea id="cssCode" rows="4" cols="50" readonly></textarea>
-    </div>
+        <div class="control-block">
+          <div class="label-row"><span class="field-label">Quick palettes</span><span class="muted">Tap to try</span></div>
+          <div class="presets" id="presets">
+            <button class="preset preset-sunset" type="button" data-colors="#ff6b6b,#f7b267" aria-label="Sunset palette"></button>
+            <button class="preset preset-ocean" type="button" data-colors="#2193b0,#6dd5ed" aria-label="Ocean palette"></button>
+            <button class="preset preset-purple" type="button" data-colors="#7f00ff,#e100ff" aria-label="Electric palette"></button>
+            <button class="preset preset-forest" type="button" data-colors="#134e5e,#71b280" aria-label="Forest palette"></button>
+            <button class="preset preset-candy" type="button" data-colors="#ee9ca7,#ffdde1" aria-label="Candy palette"></button>
+            <button class="preset preset-night" type="button" data-colors="#232526,#414345" aria-label="Midnight palette"></button>
+          </div>
+        </div>
 
-    <script src="gradient.js"></script>
+        <div class="code-heading"><div><p class="eyebrow">READY TO USE</p><h2>Your CSS code</h2></div><button id="copyBtn" class="copy-button" type="button">Copy CSS</button></div>
+        <pre class="code-box"><code id="cssCode">background: linear-gradient(135deg, #ff6b6b, #6c63ff);</code></pre>
+        <p class="copy-status" id="copyStatus" aria-live="polite">Paste this into your stylesheet and make it yours.</p>
+      </div>
+    </section>
+    <footer><span>MADE FOR THE LOVE OF COLOR</span><span>GRADIENT STUDIO <span class="footer-spark">✳</span></span></footer>
+  </main>
 </body>
 </html>
